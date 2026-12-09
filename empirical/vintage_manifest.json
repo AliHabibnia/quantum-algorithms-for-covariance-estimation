@@ -1,0 +1,114 @@
+[
+  {
+    "file": "100_Portfolios_ME_OP_10x10_daily_CSV.zip",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/100_Portfolios_ME_OP_10x10_daily_CSV.zip",
+    "sha256": "af2c9502df287d8f7e836c88c101d11ac2c6105ab65e7ec6b3ca98462c164af6",
+    "release_header": "This file was created using the 202609 CRSP database.",
+    "series": 100,
+    "dates_in_period": 7296
+  },
+  {
+    "file": "100_Portfolios_ME_INV_10x10_daily_CSV.zip",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/100_Portfolios_ME_INV_10x10_daily_CSV.zip",
+    "sha256": "85f888114f6bff845e47e70aa22521518d36d9f391ccaffc3dfd56965faf67bf",
+    "release_header": "This file was created using the 202609 CRSP database.",
+    "series": 100,
+    "dates_in_period": 7296
+  },
+  {
+    "file": "25_Portfolios_BEME_OP_5x5_daily_CSV.zip",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_BEME_OP_5x5_daily_CSV.zip",
+    "sha256": "07110c5e51e571b0be234a8a2d0607aea889cfa37f4775ddb9b022b4a10062b5",
+    "release_header": "This file was created using the 202609 CRSP database.",
+    "series": 25,
+    "dates_in_period": 7296
+  },
+  {
+    "file": "25_Portfolios_BEME_INV_5x5_daily_CSV.zip",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_BEME_INV_5x5_daily_CSV.zip",
+    "sha256": "a1eb38ab2bf853fd2e4d972a84a20b2c1a71985da7fc8af92fcc592e0eccb169",
+    "release_header": "This file was created using the 202609 CRSP database.",
+    "series": 25,
+    "dates_in_period": 7296
+  },
+  {
+    "file": "25_Portfolios_OP_INV_5x5_daily_CSV.zip",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_OP_INV_5x5_daily_CSV.zip",
+    "sha256": "14f12d5b797e9b1319a7ee1fe79604d9f4e556d4dd42d0fc18c27796c411ebb0",
+    "release_header": "This file was created using the 202609 CRSP database.",
+    "series": 25,
+    "dates_in_period": 7296
+  },
+  {
+    "file": "25_Portfolios_5x5_Daily_CSV.zip",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_5x5_Daily_CSV.zip",
+    "sha256": "820936bd308756c3f66afbb211c9a2a929fed5f8fcf6253fc8a1dfbe2f7c7276",
+    "release_header": "This file was created by using the 202609 CRSP database.",
+    "series": 25,
+    "dates_in_period": 7296
+  },
+  {
+    "file": "25_Portfolios_ME_Prior_12_2_Daily_CSV.zip",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_Prior_12_2_Daily_CSV.zip",
+    "sha256": "bbb80def29db27c0a04b72d1c582003643904cff09000ea017cbb9481279a602",
+    "release_header": "This file was created using the 202609 CRSP database.",
+    "series": 25,
+    "dates_in_period": 7296
+  },
+  {
+    "file": "25_Portfolios_ME_Prior_1_0_Daily_CSV.zip",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_Prior_1_0_Daily_CSV.zip",
+    "sha256": "dd4f03a789b030a5caa434f1b7654b0202064f767ef308b8894279778ecda83f",
+    "release_header": "This file was created using the 202609 CRSP database.",
+    "series": 25,
+    "dates_in_period": 7296
+  },
+  {
+    "file": "25_Portfolios_ME_Prior_60_13_Daily_CSV.zip",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/25_Portfolios_ME_Prior_60_13_Daily_CSV.zip",
+    "sha256": "ee465785a42ee650a73b5c2b8df6e92030882194bbe3ab92bd8bcb30cf7229cc",
+    "release_header": "This file was created using the 202609 CRSP database.",
+    "series": 25,
+    "dates_in_period": 7296
+  },
+  {
+    "file": "Europe_25_Portfolios_ME_BE-ME_daily_CSV.zip",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Europe_25_Portfolios_ME_BE-ME_daily_CSV.zip",
+    "sha256": "46b47fce90f088077cac3ab7e32c74eb9fdd1542191035920c0ff3dbfbc67a0d",
+    "release_header": "This file was created using the 202610 Bloomberg database. It contains",
+    "series": 25,
+    "dates_in_period": 7566
+  },
+  {
+    "file": "Japan_25_Portfolios_ME_BE-ME_daily_CSV.zip",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Japan_25_Portfolios_ME_BE-ME_daily_CSV.zip",
+    "sha256": "7cdcd0796a69045374aaeee6a6c7f67f63c3789d467befaa2e42d7c6cf59e8a5",
+    "release_header": "This file was created using the 202610 Bloomberg database. It contains",
+    "series": 25,
+    "dates_in_period": 7566
+  },
+  {
+    "file": "Asia_Pacific_ex_Japan_25_Portfolios_ME_BE-ME_daily_CSV.zip",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Asia_Pacific_ex_Japan_25_Portfolios_ME_BE-ME_daily_CSV.zip",
+    "sha256": "00029955b83235b4e1fcf27304344eb6be5b3329eac28cb524c407dbb2732622",
+    "release_header": "This file was created using the 202610 Bloomberg database. It contains",
+    "series": 25,
+    "dates_in_period": 7566
+  },
+  {
+    "file": "Europe_25_Portfolios_ME_OP_Daily_CSV.zip",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Europe_25_Portfolios_ME_OP_Daily_CSV.zip",
+    "sha256": "e79f6f7453aef0941a0fcafaa60b954f60889177844e45f1c6ada128dbcc919b",
+    "release_header": "This file was created using the 202610 Bloomberg database. It contains",
+    "series": 25,
+    "dates_in_period": 7566
+  },
+  {
+    "file": "Japan_25_Portfolios_ME_OP_Daily_CSV.zip",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Japan_25_Portfolios_ME_OP_Daily_CSV.zip",
+    "sha256": "69f69f2cf33469f5386242e97e59018de9a5418397ef3138647fbd91680f658e",
+    "release_header": "This file was created using the 202610 Bloomberg database. It contains",
+    "series": 25,
+    "dates_in_period": 7566
+  }
+]
