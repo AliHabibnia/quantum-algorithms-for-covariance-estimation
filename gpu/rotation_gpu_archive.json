@@ -1,0 +1,58 @@
+{
+  "primary_threshold": {
+    "entrywise_correlation_tolerance": 0.2017600275515651,
+    "diagonal_scale_floor": 1e-12,
+    "positive_definiteness_cutoff": 1e-08,
+    "strict": true,
+    "coordinate_storage": "zero based"
+  },
+  "design": {
+    "p": 500,
+    "T": 252,
+    "k": 3,
+    "strength": 1.0
+  },
+  "cohorts": [
+    {
+      "name": "archived_selection",
+      "panels": 100,
+      "seed": 20261130,
+      "direction_seed": 9411001,
+      "archive": true
+    },
+    {
+      "name": "fresh_30_seed_7",
+      "panels": 30,
+      "seed": 7,
+      "direction_seed": 730072,
+      "archive": false
+    },
+    {
+      "name": "fresh_100",
+      "panels": 100,
+      "seed": 20261209,
+      "direction_seed": 20261210,
+      "archive": false
+    }
+  ],
+  "eigenvector_sign_convention": "largest absolute coordinate positive; eigenvalues ascending",
+  "backend": "CuPy fp64 Gram; CPU SciPy eigensolvers and Cholesky",
+  "versions": {
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "cupy": "13.6.0",
+    "device": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "cpu_gpu_parity": {
+    "checked_gram_matrices": 230,
+    "max_absolute_gram_entry_difference": 0.0
+  },
+  "identities_and_archive": {
+    "archived_records": 200,
+    "archive_max_eigenvalue_difference": 1.1585177261963508e-13,
+    "archive_max_row_multiple_difference": 2.2648549702353193e-14,
+    "max_projected_identity_error": 1.3322676295501878e-15,
+    "max_projected_error_above_reported_bound": 0.0
+  }
+}

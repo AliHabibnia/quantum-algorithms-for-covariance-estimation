@@ -1,0 +1,60 @@
+{
+  "primary_threshold": {
+    "entrywise_correlation_tolerance": 0.2017600275515651,
+    "diagonal_scale_floor": 1e-12,
+    "positive_definiteness_cutoff": 1e-08,
+    "strict": true,
+    "coordinate_storage": "zero based"
+  },
+  "design": {
+    "p": 500,
+    "T": 252,
+    "k": 3,
+    "strength": 1.0
+  },
+  "cohorts": [
+    {
+      "name": "archived_selection",
+      "panels": 100,
+      "seed": 20261130,
+      "direction_seed": 9411001,
+      "archive": true
+    },
+    {
+      "name": "fresh_30_seed_7",
+      "panels": 30,
+      "seed": 7,
+      "direction_seed": 730072,
+      "archive": false
+    },
+    {
+      "name": "fresh_100",
+      "panels": 100,
+      "seed": 20261209,
+      "direction_seed": 20261210,
+      "archive": false
+    }
+  ],
+  "eigenvector_sign_convention": "largest absolute coordinate positive; eigenvalues ascending",
+  "backend": "CPU NumPy/SciPy",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "cpu_gpu_parity": {
+    "checked_gram_matrices": 0,
+    "max_absolute_gram_entry_difference": 0.0
+  },
+  "identities_and_archive": {
+    "archived_records": 200,
+    "archive_max_eigenvalue_difference": 1.104949465258187e-13,
+    "archive_max_row_multiple_difference": 3.9745984281580604e-14,
+    "max_projected_identity_error": 1.3322676295501878e-15,
+    "max_projected_error_above_reported_bound": 0.0
+  },
+  "support_reference": "Exact sample POET at the same rule and multiplier, with its own residual scales.",
+  "support_difference": "Symmetric difference of unordered off-diagonal pairs with nonzero thresholded residual.",
+  "raw_error_reference": "Maximum absolute change across all entries from the exact unthresholded residual, divided by b.",
+  "b": 0.15703866800156932
+}

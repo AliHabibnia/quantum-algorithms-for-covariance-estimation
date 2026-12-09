@@ -1,0 +1,23 @@
+{
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "precision": "float64",
+  "cupy": "13.6.0",
+  "numpy": "2.4.6",
+  "cuda_driver_api_version": 12020,
+  "max_tolerance": {
+    "rtol": 2e-12,
+    "atol": 2e-12
+  },
+  "cohorts": {
+    "selection": {
+      "panels": 100,
+      "seed": 20261130,
+      "max_absolute_entry_error": 0.0
+    },
+    "validation": {
+      "panels": 100,
+      "seed": 632701,
+      "max_absolute_entry_error": 0.0
+    }
+  }
+}

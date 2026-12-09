@@ -1,0 +1,20 @@
+{
+  "1.0": {
+    "panels": 100,
+    "median_l_over_p2": 0.6830212799501459,
+    "median_jensen_lower_bound": 0.6385498542152795,
+    "median_max_sample_variance": 6.30163442338589
+  },
+  "0.75": {
+    "panels": 100,
+    "median_l_over_p2": 0.6475834364326988,
+    "median_jensen_lower_bound": 0.6379797107566743,
+    "median_max_sample_variance": 2.248989815854655
+  },
+  "0.5": {
+    "panels": 100,
+    "median_l_over_p2": 0.6395256102165592,
+    "median_jensen_lower_bound": 0.637982226615295,
+    "median_max_sample_variance": 1.4511300847966924
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "scikit_learn": "1.8.0",
+  "finite_case_seed": 706421,
+  "panel_seeds": [
+    20261130,
+    20261131,
+    20261132
+  ],
+  "inequality_roundoff_tolerance": 2e-11,
+  "spectral_checks": {
+    "real_projector_and_compression": 30,
+    "complex_projector_and_compression": 30,
+    "real_signed_eigenpair": 30
+  },
+  "threshold_checks": {
+    "residual_matrices": 30,
+    "sparsity_exponents": [
+      0,
+      0.5
+    ],
+    "spectral_and_inverse_checks": 60
+  },
+  "panel_checks": {
+    "panels": 300,
+    "eigenvalue_checks": 600,
+    "eligibility_cutoff": 1e-08,
+    "positive_definite_at_updates": {
+      "1.0": {
+        "3": 100,
+        "6": 100
+      },
+      "0.75": {
+        "3": 92,
+        "6": 100
+      },
+      "0.5": {
+        "3": 90,
+        "6": 100
+      }
+    },
+    "max_abs_shrinkage_intensity_difference": 4.440892098500626e-16,
+    "paired_median_interval_order_statistics": {
+      "1.0": [
+        40,
+        61
+      ],
+      "0.75": [
+        37,
+        56
+      ],
+      "0.5": [
+        36,
+        55
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+paired_estimand,panels,median,lower_rank40,upper_rank61,positive,negative
+"risk reduction diagonal vs exact, percent",100,6.069372817878227,5.8275475191156945,6.27259017394649,100,0
+"excess over oracle reduction diagonal vs exact, percent",100,80.45858860855878,77.7169875326702,82.59784888703135,100,0
+"spread error sample minus exact, percentage points",100,-0.15747229267876817,-0.1792668106551103,-0.13336067442041344,4,96
+"spread error sample minus linear shrinkage, percentage points",100,0.012247855163172172,-0.0897252884899169,0.06035164202525767,51,49
+"risk increase nonlinear vs diagonal, percent",100,1.189314383882134,1.1301342476173648,1.328138998015005,100,0

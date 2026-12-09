@@ -2,13 +2,9 @@
 
 Replication materials for *Quantum Algorithms for High-Dimensional Covariance Matrix Estimation: Statistical Accuracy and Computational Cost* by Ali Habibnia and Houman Kazemzadeh.
 
-## Download the replication package
-
-[Download the replication package (ZIP, 2.9 MB)](https://github.com/AliHabibnia/quantum-algorithms-for-covariance-estimation/raw/refs/heads/main/Quantum_Covariance_Replication_Package.zip). The archive contains the scripts, data, and reference outputs used for verification. You can also open [`Quantum_Covariance_Replication_Package.zip`](Quantum_Covariance_Replication_Package.zip) and select **Download raw file**.
-
 ## Run the verification
 
-Extract the ZIP and run the commands below from the directory containing `verify.py`.
+Clone the repository or select **Code → Download ZIP** on GitHub and extract the download. Run the following commands from the repository root.
 
 ```bash
 python3.12 -m venv .venv
@@ -32,7 +28,7 @@ The verifier checks file hashes, runs the simulation checks, replays the archive
 | [`scripts/figures/`](scripts/figures/README.md) | Figure scripts and plotting instructions |
 | [`tables/`](tables/) and [`reference/`](reference/) | Generated LaTeX tables and reference files used by the verifier |
 
-From the extracted archive, run `python run_simulations.py --rebuild simulation-rebuild` to rebuild the simulations in a new output directory. The [simulation guide](SIMULATIONS.md) describes the individual experiments. For just the six LaTeX inputs checked by the verifier, run `python scripts/build_article_tables.py --out outputs/article`.
+From the repository root, run `python run_simulations.py --rebuild simulation-rebuild` to rebuild the simulations in a new output directory. The [simulation guide](SIMULATIONS.md) describes the individual experiments. For just the six LaTeX inputs checked by the verifier, run `python scripts/build_article_tables.py --out outputs/article`.
 
 ## Historical data
 
