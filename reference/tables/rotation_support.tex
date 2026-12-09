@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{Concentrated rotations on 100 panels at $c_P=c_\tau=1$. We compare each thresholded residual with that of exact sample POET. The columns give the median number of unordered pairs that change retention status, the number of panels with identical support and the median paired percentage increase in relative Frobenius loss.}\label{tab:rotation-residuals}
+\centering\small\setlength{\tabcolsep}{3.6pt}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Method & \shortstack[r]{Changed\\pairs} & \shortstack[r]{Same support\\(panels)} & \shortstack[r]{Excess\\loss (\%)} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Common covariance held fixed}} \\
+Subtractive & 46.5 & 0 & 4.12 \\
+Projected & 0 & 73 & 0.10 \\
+Hybrid & 2 & 5 & 0.22 \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\emph{Common covariance re-estimated}} \\
+Least squares & 0 & 75 & 0.000070 \\
+Extra update & 0 & 75 & 0.000072 \\
+\bottomrule
+\end{tabularx}
+\end{table}

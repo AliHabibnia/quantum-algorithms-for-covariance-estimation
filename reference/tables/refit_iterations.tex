@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\caption{Direct reconstruction and least-squares refitting after $m$ block updates from a Gaussian start. At each strength $s$, the same 100 panels enter every row. Entry counts common covariances within $b$ of $C_k$ in maximum-entry norm. PD counts assembled estimates with minimum eigenvalue above $10^{-8}$. Loss is the median paired percentage increase in relative Frobenius loss over exact sample POET, including indefinite estimates. We use hard thresholding at $c_\tau=1$.}\label{tab:refit-iterations}
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rlrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{$s=1$} & \multicolumn{3}{c}{$s=0.75$} & \multicolumn{3}{c}{$s=0.5$} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+$m$ & Fit & Entry & PD & Loss (\%) & Entry & PD & Loss (\%) & Entry & PD & Loss (\%) \\
+\midrule
+0 & Direct & 0 & 0 & 1255.57 & 0 & 0 & 684.90 & 0 & 0 & 102.57 \\
+ & Refit & 0 & 0 & 907.10 & 0 & 0 & 568.55 & 0 & 0 & 89.99 \\
+\addlinespace[2pt]
+1 & Direct & 0 & 0 & 573.42 & 0 & 0 & 468.97 & 0 & 0 & 110.10 \\
+ & Refit & 76 & 78 & 1.22 & 26 & 34 & 42.56 & 6 & 59 & 24.90 \\
+\addlinespace[2pt]
+2 & Direct & 82 & 84 & 1.53 & 40 & 40 & 35.01 & 6 & 53 & 36.81 \\
+ & Refit & 100 & 100 & 0.000626 & 90 & 91 & 0.53 & 63 & 92 & 9.88 \\
+\addlinespace[2pt]
+3 & Direct & 100 & 100 & 0.00165 & 93 & 92 & 0.59 & 64 & 90 & 13.97 \\
+ & Refit & 100 & 100 & 0.000006 & 100 & 100 & 0.015217 & 89 & 100 & 4.05 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

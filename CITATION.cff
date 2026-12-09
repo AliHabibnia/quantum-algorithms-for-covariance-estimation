@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these replication materials, cite the accompanying article."
+title: "Replication materials for Quantum Algorithms for High-Dimensional Covariance Matrix Estimation"
+type: software
+authors:
+  - given-names: Ali
+    family-names: Habibnia
+  - given-names: Houman
+    family-names: Kazemzadeh
+repository-code: "https://github.com/AliHabibnia/quantum-algorithms-for-covariance-estimation"
+preferred-citation:
+  type: article
+  title: "Quantum Algorithms for High-Dimensional Covariance Matrix Estimation: Statistical Accuracy and Computational Cost"
+  authors:
+    - given-names: Ali
+      family-names: Habibnia
+    - given-names: Houman
+      family-names: Kazemzadeh
+  year: 2026

@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{Annualised gross realised volatility and mean monthly one-way turnover (percent). Both repairs use hard thresholding at multiplier one and floor $0.05$. DB denotes shrinkage towards the identity and CP denotes nearest-correlation projection.}\label{tab:historical-risk}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{US 375} & \multicolumn{2}{c}{Global 500} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Strategy & Volatility & Turnover & Volatility & Turnover \\
+\midrule
+Sample covariance & 15.20 & 19.00 & 9.29 & 17.45 \\
+Linear shrinkage & 15.21 & 17.76 & 9.32 & 16.65 \\
+Diagonal residuals & 15.36 & 16.98 & 9.76 & 14.62 \\
+Hard 1, DB & 15.29 & 15.91 & 9.52 & 14.22 \\
+Hard 1, CP & 15.26 & 18.99 & 9.32 & 17.94 \\
+Soft 3, unrepaired & 15.35 & 16.87 & 9.67 & 14.83 \\
+\bottomrule
+\end{tabularx}
+\end{table}
