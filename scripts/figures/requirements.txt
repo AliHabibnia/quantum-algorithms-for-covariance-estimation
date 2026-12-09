@@ -1,2 +1,4 @@
 numpy==2.3.5
 matplotlib==3.10.8
+# Match the embedded font subsets in the reference PDFs.
+fonttools==4.61.1

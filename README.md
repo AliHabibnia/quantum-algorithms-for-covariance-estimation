@@ -1,10 +1,14 @@
 # Quantum Algorithms for High-Dimensional Covariance Matrix Estimation
 
-Replication materials for *Quantum Algorithms for High-Dimensional Covariance Matrix Estimation: Statistical Accuracy and Computational Cost* by Ali Habibnia and Houman Kazemzadeh.
+*Statistical Accuracy and Computational Cost*
 
-## Run the verification
+Ali Habibnia and Houman Kazemzadeh
 
-Clone the repository or select **Code → Download ZIP** on GitHub and extract the download. Run the following commands from the repository root.
+This repository contains the code and numerical results for the article and its technical supplement. The simulations examine how errors in factor estimates affect residual thresholding, positive definiteness, and portfolio risk. The US panel contains 375 portfolio return series. The global panel adds 125 international series. The quantum cost comparisons draw on published bounds. All replication steps below run on a CPU.
+
+## Reproduce the results
+
+Clone the repository or select **Code → Download ZIP** on GitHub and extract the download. From the repository root, create a Python 3.12 environment and run the verification.
 
 ```bash
 python3.12 -m venv .venv
@@ -13,29 +17,35 @@ python -m pip install -r requirements.txt
 python verify.py --figures
 ```
 
-On Windows, create the environment with `py -3.12 -m venv .venv` and activate it in PowerShell with `.\.venv\Scripts\Activate.ps1`.
+On Windows, use `py -3.12 -m venv .venv` and `.\.venv\Scripts\Activate.ps1` in PowerShell for the first two steps.
 
-The verifier checks file hashes, runs the simulation checks, replays the archived historical results, and compares six regenerated LaTeX inputs with their reference copies. The `--figures` option also redraws eleven figures. Results are written to `outputs/`. The checks run offline on a CPU after installation. The article’s quantum cost comparisons use published bounds. Python dependencies are pinned in the requirements files.
+The command checks the archived results, regenerates six LaTeX inputs, and redraws all 13 figures. It runs offline after installation. The historical report is in `outputs/historical.json`, the LaTeX files in `outputs/article/`, and the PDFs in `outputs/figures/`. Use `python verify.py` to skip plotting or `python verify.py --strict-figures` to require an exact match to the reference PDF hashes.
 
-## Where to find the code
+To regenerate the simulated panels from their seeds, run the following command with a new destination directory. This takes considerably longer than checking the archived results.
 
-| Location | Contents |
+```bash
+python run_simulations.py --rebuild simulation-rebuild
+```
+
+## Guide to the results
+
+| Results | Code and data |
 | --- | --- |
-| [`SIMULATIONS.md`](SIMULATIONS.md) | Experiment map, seeds, and commands for rebuilding the simulations |
-| [`supplement/`](supplement/) | Simulation and diagnostic scripts |
-| [`historical/`](historical/README.md) | Historical portfolio verification and coverage |
-| [`empirical/`](empirical/) | Historical estimates, paired comparisons, and the source data manifest |
-| [`scripts/figures/`](scripts/figures/README.md) | Figure scripts and plotting instructions |
-| [`tables/`](tables/) and [`reference/`](reference/) | Generated LaTeX tables and reference files used by the verifier |
-
-From the repository root, run `python run_simulations.py --rebuild simulation-rebuild` to rebuild the simulations in a new output directory. The [simulation guide](SIMULATIONS.md) describes the individual experiments. For just the six LaTeX inputs checked by the verifier, run `python scripts/build_article_tables.py --out outputs/article`.
+| Article Figures 1–4 and supplement Figures 1–9 | [Figure guide](scripts/figures/README.md) with the output filenames and plotting inputs |
+| Article Tables 6–8 and supplement Tables 3–15 | [Simulation guide](SIMULATIONS.md), [panel results and scripts](supplement/), and [LaTeX table rows](tables/) |
+| Supplement Tables 16–17 | [Conditioning and allocation examples](supplement/conditioning_illustration.py) |
+| Article Table 9 and supplement Table 18 | [Historical results](empirical/), [verification procedure](historical/README.md), and [table generator](scripts/build_article_tables.py) |
 
 ## Historical data
 
-The historical replay uses 26 daily strategy paths across the US 375 and Global 500 panels. Fourteen paths correspond to entries in the 190-row results grid. The replay recomputes all 224 paired point contrasts and the 12 bootstrap intervals for which both daily paths are available. The other 212 intervals are archived estimates. See the [historical verification notes](historical/README.md) for definitions and tolerances.
+The US 375 and Global 500 panels cover 312 monthly rebalances from January 2000 through December 2025. The repository includes 26 daily strategy return series. These series cover 14 of the 190 rows in the results grid. The other 12 series come from perturbation experiments.
 
-The underlying returns come from the Kenneth French Data Library. The [source data manifest](empirical/vintage_manifest.json) records the download URLs, release identifiers, and SHA-256 checksums for the files used. The package contains derived results. Re-estimation requires obtaining the original source files separately. The [historical refit notes](raw/README.md) describe the independent implementation and the scope of its verification.
+The historical checks recalculate all 224 paired volatility differences from the grid and reproduce the 12 bootstrap intervals for which both daily series are available. The other 212 intervals are archived estimates.
 
-## Citation and licence
+Re-estimating the portfolios requires the original return files from the Kenneth French Data Library. The [data manifest](empirical/vintage_manifest.json) records the source URLs, release headers, and checksums for the 14 files. Later releases at the same URLs may differ. The [re-estimation guide](raw/README.md) describes the supported specifications and the tests that can be run without the original data.
 
-Cite the article using the author and title details in [`CITATION.cff`](CITATION.cff). The code is distributed under the [MIT License](LICENSE-code.txt). Source data remain subject to the provider’s terms.
+## Citation and license
+
+Habibnia, Ali, and Houman Kazemzadeh (2026). *Quantum Algorithms for High-Dimensional Covariance Matrix Estimation: Statistical Accuracy and Computational Cost*. [Citation metadata](CITATION.cff).
+
+The code is available under the [MIT License](LICENSE-code.txt). The source data are subject to the provider’s terms.

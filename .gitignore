@@ -4,3 +4,4 @@ __pycache__/
 /outputs/
 /simulation-rebuild/
 .DS_Store
+/scripts/figures/exports/

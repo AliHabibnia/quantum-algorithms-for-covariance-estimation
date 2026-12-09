@@ -12,7 +12,7 @@ def emit(path,lines):
     path.parent.mkdir(exist_ok=True,parents=True)
     path.write_text('\n'.join(lines)+'\n',encoding='utf-8')
 
-def main(root,out):
+def main(root, out, refit_panels=None):
     emp=root/"empirical"
     dest=out/"empirical"
     M={(r["panel"],r["method"]):r for r in rows(emp/"grid_metrics.csv")}
@@ -92,7 +92,7 @@ def main(root,out):
     it = [r"\begin{table*}[t]",
           r"\caption{Direct reconstruction and least-squares refitting after $m$ block updates from a Gaussian start. At each strength $s$, the same 100 panels enter every row. Entry counts common covariances within $b$ of $C_k$ in maximum-entry norm. PD counts assembled estimates with minimum eigenvalue above $10^{-8}$. Loss is the median paired percentage increase in relative Frobenius loss over exact sample POET, including indefinite estimates. We use hard thresholding at $c_\tau=1$.}\label{tab:refit-iterations}",
           r"\centering\small\setlength{\tabcolsep}{4.5pt}",
-          r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rlrrrrrrrrr@{}}",
+          r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrrrrrrr@{}}",
           r"\toprule",
           r"& & \multicolumn{3}{c}{$s=1$} & \multicolumn{3}{c}{$s=0.75$} & \multicolumn{3}{c}{$s=0.5$} \\",
           r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}",
@@ -130,5 +130,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[1])
     p.add_argument("--out",type=Path,default=Path('outputs/article'))
+    p.add_argument("--refit-panels", type=Path, help="Use a regenerated refit_panels.csv in place of the archived panels.")
     args=p.parse_args()
-    main(args.root,args.out)
+    main(args.root, args.out, args.refit_panels)

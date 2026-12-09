@@ -3,6 +3,7 @@
 Run with single-threaded BLAS for these small matrices, for example
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 supplement/factor_iteration.py
 """
+import argparse
 import csv
 import json
 import math
@@ -104,7 +105,7 @@ def summarise(values):
             "p95": float(np.quantile(a, .95)), "median_ci": [float(a[j - 1]), float(a[n - j])]}
 
 
-def make_figure(summary):
+def make_figure(summary, destination=ROOT / "figures" / "factor_iteration.pdf"):
     colors = ["#00766e", "#ac4b14", "#354f85"]
     markers = ["o", "s", "D"]
     labels = ["Common-component entries", "Signed eigenpairs", "Leading projector"]
@@ -128,7 +129,7 @@ def make_figure(summary):
     ax.set_axisbelow(True)
     ax.spines[["right", "top"]].set_visible(False)
     ax.legend(loc="upper right", frameon=False, fontsize=9)
-    figure.savefig(ROOT / "figures" / "factor_iteration.pdf", metadata={"CreationDate": None})
+    figure.savefig(destination, metadata={"CreationDate": None})
     plt.close(figure)
 
 
@@ -173,5 +174,32 @@ def main():
     make_figure(summary)
 
 
+def redraw(destination):
+    """Check the plotted quantiles against the archived panels and redraw the figure."""
+    source = ROOT / "supplement"
+    summary = json.loads((source / "factor_summary.json").read_text(encoding="utf-8"))["results"]
+    with (source / "factor_panels.csv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    for strength in STRENGTHS:
+        group = [row for row in rows
+                 if row["design"] == "bounded" and float(row["strength"]) == strength]
+        if sorted(int(row["replication"]) for row in group) != list(range(1, REPLICATIONS + 1)):
+            raise ValueError(f"Incomplete factor panels at strength {strength}")
+        for target in TARGETS:
+            measured = summarise([int(row[target]) for row in group])
+            archived = summary["bounded"][str(strength)][target]
+            for key in ("p05", "median", "p95"):
+                np.testing.assert_allclose(measured[key], archived[key], rtol=0, atol=1e-12)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    make_figure(summary, destination)
+
+
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--figure-only", type=Path, metavar="PDF",
+                        help="Redraw from archived panel results without rerunning the experiment.")
+    args = parser.parse_args()
+    if args.figure_only:
+        redraw(args.figure_only)
+    else:
+        main()

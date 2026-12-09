@@ -1,8 +1,8 @@
 # Optional historical re-estimation
 
-This independent Python implementation reconstructs the two main panels from the exact Kenneth French ZIP files identified in `empirical/vintage_manifest.json`. It follows the archived window, threshold and resampling conventions. It supplies an independent nearest-correlation solver and uses augmented nonnegative least squares for long-only allocations.
+The re-estimation script uses the original Kenneth French data files listed in the [data manifest](../empirical/vintage_manifest.json) to construct the two main panels. It follows the archived window, threshold and resampling conventions. It supplies an independent nearest-correlation solver and uses augmented nonnegative least squares for long-only allocations.
 
-The provider ZIPs are absent from this release. The raw-data run therefore remains unverified. Files downloaded from the same URLs at a later date may differ. A missing file or a SHA-256 mismatch stops the run before estimation. Keep replacement vintages separate from this experiment.
+The repository does not include the original data files. The full re-estimation has yet to be verified against those files. Files downloaded from the same URLs at a later date may differ. The script checks the files for each panel before estimating that panel. A missing file or a SHA-256 mismatch stops the run. Keep replacement vintages separate from this experiment.
 
 ## Run from the replication root
 
@@ -19,9 +19,9 @@ The test exercises a synthetic ZIP and the hash guard, all 90 threshold and repa
 Place the unopened ZIPs in a single directory using the manifest filenames. US 375 uses the first nine entries. Global 500 uses all 14. Replace `/path/to/vintages` below with that directory. Choose one mode. Each command uses both panels unless `--panel us375` or `--panel global500` is added.
 
 ```sh
-python raw/replay.py --dataset /path/to/vintages --out rerun --mode diagnostics
-python raw/replay.py --dataset /path/to/vintages --out rerun --mode reference
-python raw/replay.py --dataset /path/to/vintages --out rerun --mode grid
+python raw/replay.py --dataset /path/to/vintages --out outputs/rerun --mode diagnostics
+python raw/replay.py --dataset /path/to/vintages --out outputs/rerun --mode reference
+python raw/replay.py --dataset /path/to/vintages --out outputs/rerun --mode grid
 ```
 
 | Mode | Coverage per panel |
